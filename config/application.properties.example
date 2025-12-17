@@ -1,0 +1,18 @@
+# Configuración de Base de Datos UniTutor
+
+# URL de conexión MySQL
+jdbc.url=jdbc:mysql://localhost:3306/grupo2_unitutor
+
+# Usuario de MySQL
+jdbc.user=root
+
+# Contraseña de MySQL
+jdbc.password=
+
+# Driver MySQL
+jdbc.driver=com.mysql.cj.jdbc.Driver
+
+# Propiedades opcionales
+jdbc.useSSL=false
+jdbc.serverTimezone=UTC
+jdbc.allowPublicKeyRetrieval=true
