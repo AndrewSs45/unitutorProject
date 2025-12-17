@@ -165,8 +165,8 @@ UniTutor is designed with **modern software engineering principles** to ensure s
 
 ---
 
-## Installation and Example Run
-
-1. Clone the repository:
-```bash
-git clone https://gitlab.com/username/unitutor.git
+## Created By
+Joel Medina
+Tais Gemio
+irina Domingues
+Andrés Castrillón
