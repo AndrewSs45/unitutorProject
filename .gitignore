@@ -1,0 +1,25 @@
+# Environment
+.env
+config/application.properties
+!config/application.properties.example
+
+# Build
+target/
+bin/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencies
+lib/mysql-connector-j-*.jar

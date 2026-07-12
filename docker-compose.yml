@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: unitutor-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: grupo2_unitutor
+      MYSQL_USER: ${DB_USER:-UniTutorAdmin}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-UniTutor4dm1n2025}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./client/src/main/java/com/unitutor/client/data/impl/grupo2_unitutor.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: unitutor-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/grupo2_unitutor?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&autoReconnect=true
+      DB_USER: ${DB_USER:-UniTutorAdmin}
+      DB_PASSWORD: ${DB_PASSWORD:-UniTutor4dm1n2025}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
