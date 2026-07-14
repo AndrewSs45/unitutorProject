@@ -313,7 +313,11 @@ public class TutoriasService {
                 return;
             }
 
-            query.setLength(query.length() - 2);
+            // Remove trailing ", " by replacing with " WHERE " from the correct position
+            int lastComma = query.lastIndexOf(", ");
+            if (lastComma >= 0) {
+                query.setLength(lastComma);
+            }
             query.append(" WHERE id = ?");
             params.add(tutoring.getId());
 

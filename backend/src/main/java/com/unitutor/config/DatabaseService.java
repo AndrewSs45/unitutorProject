@@ -36,9 +36,9 @@ public class DatabaseService {
             Properties props = new Properties();
             props.load(input);
 
-            DB_URL = props.getProperty("db.url", "jdbc:mysql://localhost:3306/grupo2_unitutor?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
-            DB_USER = props.getProperty("db.user", "UniTutorAdmin");
-            DB_PASS = props.getProperty("db.password", "UniTutor4dm1n2025");
+            DB_URL = props.getProperty("db.url", "jdbc:mysql://localhost:3306/grupo2_unitutor?useSSL=true&serverTimezone=UTC");
+            DB_USER = props.getProperty("db.user", "");
+            DB_PASS = props.getProperty("db.password", "");
             DB_DRIVER = props.getProperty("db.driver", "com.mysql.cj.jdbc.Driver");
 
         } catch (Exception e) {
@@ -48,9 +48,10 @@ public class DatabaseService {
     }
 
     private static void setDefaults() {
-        DB_URL = "jdbc:mysql://localhost:3306/grupo2_unitutor?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
-        DB_USER = "UniTutorAdmin";
-        DB_PASS = "UniTutor4dm1n2025";
+        log.error("CREDENTIALS_NOT_CONFIGURED: Set db.user and db.password in application.properties or env vars");
+        DB_URL = null;
+        DB_USER = null;
+        DB_PASS = null;
         DB_DRIVER = "com.mysql.cj.jdbc.Driver";
     }
 
@@ -75,6 +76,9 @@ public class DatabaseService {
     }
 
     public static Connection getConnection() throws Exception {
+        if (DB_URL == null || DB_USER == null || DB_PASS == null) {
+            throw new Exception("Database credentials not configured. Set db.user and db.password in application.properties");
+        }
         try {
             Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
             conn.setAutoCommit(true);
