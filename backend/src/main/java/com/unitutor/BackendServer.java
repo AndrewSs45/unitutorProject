@@ -73,7 +73,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
@@ -95,7 +96,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
@@ -117,7 +119,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
@@ -137,7 +140,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
@@ -159,7 +163,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
@@ -177,7 +182,8 @@ public class BackendServer {
                         sendResponse(exchange, 405, "{\"error\": \"Method not allowed\"}");
                     }
                 } catch (Exception e) {
-                    sendResponse(exchange, 500, "{\"error\": \"" + escapeJson(e.getMessage()) + "\"}");
+                    log.error("Error handling request: {}", e.getMessage(), e);
+                    sendResponse(exchange, 500, "{\"error\":\"Internal server error\"}");
                 }
             }
         });
